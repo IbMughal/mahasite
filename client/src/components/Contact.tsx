@@ -13,6 +13,8 @@ import {
   Shield
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 interface ContactInfo {
   address?: string;
@@ -53,22 +55,37 @@ export default function Contact({
     date: "",
     message: ""
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const submitMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const response = await apiRequest("POST", "/api/appointments", {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        preferredDate: data.date,
+        message: data.message || null
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Request Submitted!",
+        description: "We'll contact you shortly to confirm your appointment."
+      });
+      setFormData({ name: "", email: "", phone: "", date: "", message: "" });
+    },
+    onError: () => {
+      toast({
+        title: "Submission Failed",
+        description: "Please try again or call us directly.",
+        variant: "destructive"
+      });
+    }
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // todo: implement actual form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Request Submitted!",
-      description: "We'll contact you shortly to confirm your appointment."
-    });
-    
-    setFormData({ name: "", email: "", phone: "", date: "", message: "" });
-    setIsSubmitting(false);
+    submitMutation.mutate(formData);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -174,10 +191,10 @@ export default function Contact({
                 type="submit" 
                 size="lg"
                 className="w-full bg-[#FF6B6B] hover:bg-[#FF6B6B]/90 text-white border-[#FF6B6B]"
-                disabled={isSubmitting}
+                disabled={submitMutation.isPending}
                 data-testid="button-submit-appointment"
               >
-                {isSubmitting ? (
+                {submitMutation.isPending ? (
                   "Submitting..."
                 ) : (
                   <>
