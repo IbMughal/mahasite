@@ -12,6 +12,13 @@ import malePatient from '@assets/generated_images/male_patient_testimonial_portr
 import femalePatient from '@assets/generated_images/female_patient_testimonial_portrait.png';
 import seniorPatient from '@assets/generated_images/senior_patient_testimonial_portrait.png';
 
+import generalImg from '@assets/generated_images/general_dentistry_procedure.png';
+import cosmeticImg from '@assets/generated_images/cosmetic_dentistry_treatment.png';
+import orthodonticsImg from '@assets/generated_images/orthodontics_clear_aligners.png';
+import pediatricImg from '@assets/generated_images/pediatric_dental_care.png';
+import emergencyImg from '@assets/generated_images/dental_x-ray_emergency.png';
+import whiteningImg from '@assets/generated_images/teeth_whitening_procedure.png';
+
 export default function Home() {
   const scrollToContact = () => {
     const element = document.querySelector('#contact');
@@ -37,7 +44,16 @@ export default function Home() {
         onViewServices={scrollToServices}
       />
       
-      <Services />
+      <Services 
+        serviceImages={{
+          general: generalImg,
+          cosmetic: cosmeticImg,
+          orthodontics: orthodonticsImg,
+          pediatric: pediatricImg,
+          emergency: emergencyImg,
+          whitening: whiteningImg
+        }}
+      />
       
       <About doctorImage={doctorImage} />
       
