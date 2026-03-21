@@ -4,14 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
-import { 
-  MapPin, 
-  Phone, 
-  Clock, 
-  Mail,
-  Send,
-  Shield
-} from "lucide-react";
+import { MapPin, Phone, Clock, Mail, Send, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -31,21 +24,20 @@ interface ContactProps {
 
 // todo: remove mock data
 const defaultContactInfo: ContactInfo = {
-  address: "123 Dental Way, Suite 100, San Francisco, CA 94102",
-  phone: "(555) 123-4567",
-  email: "info@brightsmile.com",
+  address: "5625 Middlebelt Rd, Garden City, MI 48135",
+  phone: "734 422 1332",
+  email: "info@magnoliadental.com",
   hours: [
-    { day: "Monday - Thursday", time: "8:00 AM - 6:00 PM" },
-    { day: "Friday", time: "8:00 AM - 4:00 PM" },
-    { day: "Saturday", time: "9:00 AM - 2:00 PM" },
-    { day: "Sunday", time: "Closed" }
-  ]
+    { day: "Monday - Thursday", time: "9:30 AM - 5:30 PM" },
+    { day: "Friday, Saturday", time: "9:00 AM - 1:00 PM" },
+    { day: "Sunday", time: "Closed" },
+  ],
 };
 
 export default function Contact({
   title = "Schedule Your Appointment",
   subtitle = "We're here to help you achieve your best smile",
-  contactInfo = defaultContactInfo
+  contactInfo = defaultContactInfo,
 }: ContactProps) {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -53,7 +45,7 @@ export default function Contact({
     email: "",
     phone: "",
     date: "",
-    message: ""
+    message: "",
   });
 
   const submitMutation = useMutation({
@@ -63,14 +55,14 @@ export default function Contact({
         email: data.email,
         phone: data.phone,
         preferredDate: data.date,
-        message: data.message || null
+        message: data.message || null,
       });
       return response.json();
     },
     onSuccess: () => {
       toast({
         title: "Request Submitted!",
-        description: "We'll contact you shortly to confirm your appointment."
+        description: "We'll contact you shortly to confirm your appointment.",
       });
       setFormData({ name: "", email: "", phone: "", date: "", message: "" });
     },
@@ -78,9 +70,9 @@ export default function Contact({
       toast({
         title: "Submission Failed",
         description: "Please try again or call us directly.",
-        variant: "destructive"
+        variant: "destructive",
       });
-    }
+    },
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -88,27 +80,27 @@ export default function Contact({
     submitMutation.mutate(formData);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
-    <section 
-      id="contact" 
+    <section
+      id="contact"
       className="py-20 md:py-28 bg-gradient-to-br from-primary/90 to-accent/80"
       data-testid="section-contact"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 
+          <h2
             className="font-heading font-semibold text-3xl md:text-4xl text-white mb-4"
             data-testid="text-contact-title"
           >
             {title}
           </h2>
-          <p className="text-white/85 text-lg max-w-2xl mx-auto">
-            {subtitle}
-          </p>
+          <p className="text-white/85 text-lg max-w-2xl mx-auto">{subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -116,7 +108,7 @@ export default function Contact({
             <h3 className="font-heading font-semibold text-xl text-foreground mb-6">
               Request an Appointment
             </h3>
-            
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -145,7 +137,7 @@ export default function Contact({
                   />
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>
@@ -187,8 +179,8 @@ export default function Contact({
                 />
               </div>
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 size="lg"
                 className="w-full bg-[#FF6B6B] hover:bg-[#FF6B6B]/90 text-white border-[#FF6B6B]"
                 disabled={submitMutation.isPending}
@@ -216,7 +208,7 @@ export default function Contact({
               <h3 className="font-heading font-semibold text-xl mb-6">
                 Contact Information
               </h3>
-              
+
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-md bg-white/10 flex items-center justify-center flex-shrink-0">
@@ -236,8 +228,8 @@ export default function Contact({
                   </div>
                   <div>
                     <div className="font-medium mb-1">Phone</div>
-                    <a 
-                      href={`tel:${contactInfo.phone?.replace(/\D/g, '')}`}
+                    <a
+                      href={`tel:${contactInfo.phone?.replace(/\D/g, "")}`}
                       className="text-white/80 hover:text-white transition-colors"
                       data-testid="link-contact-phone"
                     >
@@ -252,7 +244,7 @@ export default function Contact({
                   </div>
                   <div>
                     <div className="font-medium mb-1">Email</div>
-                    <a 
+                    <a
                       href={`mailto:${contactInfo.email}`}
                       className="text-white/80 hover:text-white transition-colors"
                       data-testid="link-contact-email"
@@ -269,10 +261,10 @@ export default function Contact({
                 <Clock className="w-5 h-5" />
                 <h4 className="font-medium">Office Hours</h4>
               </div>
-              
+
               <div className="space-y-2">
                 {contactInfo.hours?.map((item, index) => (
-                  <div 
+                  <div
                     key={index}
                     className="flex justify-between text-white/80"
                     data-testid={`text-hours-${index}`}
@@ -290,7 +282,8 @@ export default function Contact({
                 <span className="font-medium">Emergency?</span>
               </div>
               <p className="text-white/80 text-sm">
-                For dental emergencies, call us immediately. Same-day appointments available.
+                For dental emergencies, call us immediately. Same-day
+                appointments available.
               </p>
             </div>
           </div>

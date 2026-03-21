@@ -12,22 +12,22 @@ interface AboutProps {
 
 // todo: remove mock data
 export default function About({
-  doctorName = "Dr. Sarah Mitchell",
+  doctorName = "Dr. Maha Kassim",
   doctorTitle = "DDS, FAGD",
   doctorImage,
-  bio = "With over 15 years of experience in comprehensive dental care, Dr. Mitchell is passionate about creating beautiful, healthy smiles. She believes in taking the time to understand each patient's unique needs and providing personalized treatment plans that prioritize comfort and long-term oral health.",
+  bio = "With over 15 years of experience in comprehensive dental care, Dr. Kassim is passionate about creating beautiful, healthy smiles. She believes in taking the time to understand each patient's unique needs and providing personalized treatment plans that prioritize comfort and long-term oral health.",
   credentials = [
     "Doctor of Dental Surgery, UCLA School of Dentistry",
     "Fellow, Academy of General Dentistry",
     "Member, American Dental Association",
     "Certified in Advanced Cosmetic Procedures",
-    "Invisalign Preferred Provider"
+    "Invisalign Preferred Provider",
   ],
-  yearsExperience = 15
+  yearsExperience = 15,
 }: AboutProps) {
   return (
-    <section 
-      id="about" 
+    <section
+      id="about"
       className="py-20 md:py-28 bg-background"
       data-testid="section-about"
     >
@@ -35,16 +35,18 @@ export default function About({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="relative">
             <div className="aspect-[3/4] rounded-md overflow-hidden">
-              <img 
+              <img
                 src={doctorImage}
                 alt={doctorName}
                 className="w-full h-full object-cover"
                 data-testid="img-doctor"
               />
             </div>
-            
+
             <div className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground p-6 rounded-md shadow-lg hidden md:block">
-              <div className="text-4xl font-heading font-bold">{yearsExperience}+</div>
+              <div className="text-4xl font-heading font-bold">
+                {yearsExperience}+
+              </div>
               <div className="text-sm opacity-90">Years Experience</div>
             </div>
           </div>
@@ -53,19 +55,19 @@ export default function About({
             <Badge variant="secondary" className="mb-4">
               About Us
             </Badge>
-            
-            <h2 
+
+            <h2
               className="font-heading font-semibold text-3xl md:text-4xl text-foreground mb-2"
               data-testid="text-doctor-name"
             >
               Meet {doctorName}
             </h2>
-            
+
             <p className="text-accent font-medium text-lg mb-6">
               {doctorTitle}
             </p>
-            
-            <p 
+
+            <p
               className="text-muted-foreground leading-relaxed mb-8"
               data-testid="text-doctor-bio"
             >
@@ -74,7 +76,7 @@ export default function About({
 
             <div className="space-y-3 mb-8">
               {credentials.map((credential, index) => (
-                <div 
+                <div
                   key={index}
                   className="flex items-start gap-3"
                   data-testid={`text-credential-${index}`}

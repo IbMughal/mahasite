@@ -13,15 +13,15 @@ interface NavigationProps {
   onBookAppointment?: () => void;
 }
 
-export default function Navigation({ 
-  logo = "Bright Smile Dental",
+export default function Navigation({
+  logo = "Magnolia Dental",
   navItems = [
     { label: "Services", href: "#services" },
     { label: "About", href: "#about" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "Contact", href: "#contact" },
   ],
-  onBookAppointment
+  onBookAppointment,
 }: NavigationProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -43,30 +43,35 @@ export default function Navigation({
   };
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-background/95 backdrop-blur-sm shadow-md" 
+        isScrolled
+          ? "bg-background/95 backdrop-blur-sm shadow-md"
           : "bg-transparent"
       }`}
       data-testid="navigation-header"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <a 
-            href="#" 
+          <a
+            href="#"
             className="font-heading font-bold text-xl md:text-2xl text-primary"
             data-testid="link-logo"
           >
             {logo}
           </a>
 
-          <nav className="hidden md:flex items-center gap-8" data-testid="nav-desktop">
+          <nav
+            className="hidden md:flex items-center gap-8"
+            data-testid="nav-desktop"
+          >
             {navItems.map((item) => (
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className="text-foreground/80 hover:text-primary transition-colors font-medium"
+                className={`hover:text-primary transition-colors font-medium ${
+                  isScrolled ? "text-slate-900" : "text-white"
+                }`}
                 data-testid={`link-nav-${item.label.toLowerCase()}`}
               >
                 {item.label}
@@ -75,15 +80,23 @@ export default function Navigation({
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <a 
-              href="tel:+15551234567" 
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+            <a
+              href="tel:+17344221332"
+              className={`flex items-center gap-2 hover:text-foreground transition-colors ${
+                isScrolled ? "text-slate-900" : "text-white"
+              }`}
               data-testid="link-phone"
             >
               <Phone className="w-4 h-4" />
-              <span className="text-sm font-medium">(555) 123-4567</span>
+              <span
+                className={`text-sm font-medium ${
+                  isScrolled ? "text-slate-900" : "text-white"
+                }`}
+              >
+                734-422-1332
+              </span>
             </a>
-            <Button 
+            <Button
               onClick={onBookAppointment}
               data-testid="button-book-appointment-nav"
             >
@@ -98,12 +111,16 @@ export default function Navigation({
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </Button>
         </div>
       </div>
 
-      <div 
+      <div
         className={`md:hidden absolute top-full left-0 right-0 bg-background border-b transition-all duration-300 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
@@ -114,13 +131,13 @@ export default function Navigation({
             <button
               key={item.label}
               onClick={() => handleNavClick(item.href)}
-              className="text-foreground/80 hover:text-primary transition-colors font-medium text-left py-2"
+              className="text-white hover:text-primary transition-colors font-medium text-left py-2"
               data-testid={`link-nav-mobile-${item.label.toLowerCase()}`}
             >
               {item.label}
             </button>
           ))}
-          <Button 
+          <Button
             className="w-full mt-2"
             onClick={() => {
               setIsMobileMenuOpen(false);

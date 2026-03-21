@@ -12,18 +12,18 @@ interface HeroProps {
 
 export default function Hero({
   title = "Your Smile Deserves the Best Care",
-  subtitle = "Bright Smile Dental",
+  subtitle = "Magnolia Dental",
   description = "Experience exceptional dental care in a comfortable, welcoming environment. Our team of skilled professionals is dedicated to giving you the healthy, beautiful smile you deserve.",
   backgroundImage,
   onBookAppointment,
-  onViewServices
+  onViewServices,
 }: HeroProps) {
   return (
-    <section 
+    <section
       className="relative min-h-screen flex items-center"
       data-testid="section-hero"
     >
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       >
@@ -35,15 +35,15 @@ export default function Hero({
           <p className="text-white/90 font-medium mb-4 tracking-wide uppercase text-sm">
             {subtitle}
           </p>
-          
-          <h1 
+
+          <h1
             className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6"
             data-testid="text-hero-title"
           >
             {title}
           </h1>
-          
-          <p 
+
+          <p
             className="text-white/85 text-lg md:text-xl leading-relaxed mb-8"
             data-testid="text-hero-description"
           >
@@ -51,7 +51,7 @@ export default function Hero({
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10">
-            <Button 
+            <Button
               size="lg"
               onClick={onBookAppointment}
               className="text-base px-8"
@@ -59,7 +59,7 @@ export default function Hero({
             >
               Book Appointment
             </Button>
-            <Button 
+            <Button
               variant="outline"
               size="lg"
               onClick={onViewServices}
@@ -74,7 +74,10 @@ export default function Hero({
             <div className="flex items-center gap-2">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                  />
                 ))}
               </div>
               <span className="text-sm font-medium">5.0 Rating</span>
